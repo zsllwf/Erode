@@ -49,11 +49,10 @@ const (
 
 	// Keywords
 	FUNCTION = TokenType(".f")
-	LET      = TokenType(".let")
 	TRUE     = TokenType(".yes")
 	FALSE    = TokenType(".no")
 	IF       = TokenType(".if")
-	ELSE     = TokenType(".else")
+	IFNOT    = TokenType(".ifn")
 	RETURN   = TokenType("<-")
 
 	CALL = TokenType("?")
@@ -200,16 +199,14 @@ func (l *Lexer) ReadToken() (Token, error) {
 		switch literal {
 		case ".f":
 			return Token{Type: FUNCTION, Literal: literal}, nil
-		case ".let":
-			return Token{Type: LET, Literal: literal}, nil
 		case ".yes":
 			return Token{Type: TRUE, Literal: literal}, nil
 		case ".no":
 			return Token{Type: FALSE, Literal: literal}, nil
 		case ".if":
 			return Token{Type: IF, Literal: literal}, nil
-		case ".else":
-			return Token{Type: ELSE, Literal: literal}, nil
+		case ".ifn":
+			return Token{Type: IFNOT, Literal: literal}, nil
 		case ".<":
 			return Token{Type: LT, Literal: literal}, nil
 		case ".>":

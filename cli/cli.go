@@ -27,16 +27,42 @@ func main() {
 		panic(err)
 	}
 
-	interpreter.RegisterNative("pr", func(args ...any) error {
-		if len(args) != 1 {
-			return fmt.Errorf("pr expects one argument")
+	erodelang.RegisterStandardLibrary(interpreter)
+
+	interpreter.RegisterNative("prl", func(i *erodelang.Interpreter, args ...any) (any, error) {
+		if len(args) < 1 {
+			return nil, fmt.Errorf("prl expects atleast one argument")
 		}
 
-		fmt.Println(args[0])
-		return nil
+		fmt.Println(args...)
+		return nil, nil
+	})
+
+	interpreter.RegisterNative("pr", func(i *erodelang.Interpreter, args ...any) (any, error) {
+		if len(args) < 1 {
+			return nil, fmt.Errorf("pr expects atleast one argument")
+		}
+
+		fmt.Print(args...)
+		return nil, nil
+	})
+
+	interpreter.RegisterNative("esc", func(i *erodelang.Interpreter, args ...any) (any, error) {
+		if len(args) != 1 {
+			return nil, fmt.Errorf("esc expects one argument")
+		}
+
+		sequence, ok := args[0].(string)
+		if !ok {
+			return nil, fmt.Errorf("ansicolor expects a string")
+		}
+
+		return "\033[" + sequence, nil
 	})
 
 	if _, err := interpreter.Interpret(); err != nil {
 		panic(err)
 	}
+
+	interpreter.Call("main") // Call the main function if it exists
 }
